@@ -6,6 +6,7 @@ import { FREE_MINUTES, HOME_MOVES, MOVE_RATE, SMALL_OFFICE, WEEKEND_FEE } from '
 import { mailLink, photoUrl, rgb, siteText, telLink, usePageTitle, useSite } from '../lib/site'
 import { sizeName, t, useLang } from '../lib/lang'
 import { track, usePageView, useScrollDepth } from '../lib/track'
+import SiteIcon, { type IconName } from '../components/SiteIcon'
 
 const dollars = (n: number) => `$${n.toLocaleString('en-US')}`
 const addDays = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString('en-CA') }
@@ -17,25 +18,18 @@ const SIZES = [
   { type: 'office_move', size: 'Small office (1 to 10 people)', name: 'Small office', price: SMALL_OFFICE.price, hours: SMALL_OFFICE.hours },
 ]
 
-const trust = () => [
-  t('Flat price before we start', 'Precio fijo antes de empezar'),
-  t('2 careful movers and a truck', '2 mudanceros cuidadosos y un camión'),
-  t('See your price right away', 'Vea su precio al instante'),
-  t('Free cancellation up to 72 hours', 'Cancelación gratis hasta 72 horas antes'),
-]
-
 const why = () => [
-  { title: t('Clear, flat prices', 'Precios claros y fijos'), text: t('One price for your size of move, with the truck and gas included. You see it before you book.', 'Un precio según el tamaño de su mudanza, con camión y gasolina incluidos. Lo ve antes de reservar.') },
-  { title: t('Careful with your things', 'Cuidamos sus cosas'), text: t('We handle every item with care, from the first box to the last piece of furniture.', 'Tratamos cada cosa con cuidado, desde la primera caja hasta el último mueble.') },
-  { title: t('On time, kept posted', 'Puntuales y siempre informado'), text: t('You pick an arrival window, and we keep you posted on moving day.', 'Usted escoge un horario de llegada y lo mantenemos informado el día de la mudanza.') },
-  { title: t('Book in minutes', 'Reserve en minutos'), text: t('Answer a few questions, see your price right away, and hold your date with a 25% deposit.', 'Conteste unas preguntas, vea su precio al instante y aparte su fecha con un depósito del 25%.') },
+  { icon: 'tag' as IconName, title: t('Clear, flat prices', 'Precios claros y fijos'), text: t('One price for your size of move, with the truck and gas included. You see it before you book.', 'Un precio según el tamaño de su mudanza, con camión y gasolina incluidos. Lo ve antes de reservar.') },
+  { icon: 'shield' as IconName, title: t('Careful with your things', 'Cuidamos sus cosas'), text: t('We handle every item with care, from the first box to the last piece of furniture.', 'Tratamos cada cosa con cuidado, desde la primera caja hasta el último mueble.') },
+  { icon: 'clock' as IconName, title: t('On time, kept posted', 'Puntuales y siempre informado'), text: t('You pick an arrival window, and we keep you posted on moving day.', 'Usted escoge un horario de llegada y lo mantenemos informado el día de la mudanza.') },
+  { icon: 'calendar' as IconName, title: t('Book in minutes', 'Reserve en minutos'), text: t('Answer a few questions, see your price right away, and hold your date with a 25% deposit.', 'Conteste unas preguntas, vea su precio al instante y aparte su fecha con un depósito del 25%.') },
 ]
 
 const steps = () => [
-  { title: t('Tell us about your move', 'Cuéntenos de su mudanza'), text: t('A short form with your addresses, date and size. No account needed.', 'Un formulario corto con sus direcciones, fecha y tamaño. No necesita cuenta.') },
-  { title: t('See your price', 'Vea su precio'), text: t('Your flat price shows up right away, with every part listed.', 'Su precio fijo aparece al instante, con cada parte detallada.') },
-  { title: t('Hold your date', 'Aparte su fecha'), text: t('Pay a 25% deposit online. Free cancellation up to 72 hours before.', 'Pague un depósito del 25% en línea. Cancelación gratis hasta 72 horas antes.') },
-  { title: t('Moving day', 'El día de la mudanza'), text: t('Your crew arrives on time, moves you carefully, and you sign off when it\'s done.', 'Su equipo llega a tiempo, hace la mudanza con cuidado y usted firma al terminar.') },
+  { icon: 'file' as IconName, title: t('Tell us about your move', 'Cuéntenos de su mudanza'), text: t('A short form with your addresses, date and size. No account needed.', 'Un formulario corto con sus direcciones, fecha y tamaño. No necesita cuenta.') },
+  { icon: 'tag' as IconName, title: t('See your price', 'Vea su precio'), text: t('Your flat price shows up right away, with every part listed.', 'Su precio fijo aparece al instante, con cada parte detallada.') },
+  { icon: 'card' as IconName, title: t('Hold your date', 'Aparte su fecha'), text: t('Pay a 25% deposit online. Free cancellation up to 72 hours before.', 'Pague un depósito del 25% en línea. Cancelación gratis hasta 72 horas antes.') },
+  { icon: 'truck' as IconName, title: t('Moving day', 'El día de la mudanza'), text: t('Your crew arrives on time, moves you carefully, and you sign off when it\'s done.', 'Su equipo llega a tiempo, hace la mudanza con cuidado y usted firma al terminar.') },
 ]
 
 const faq = () => [
@@ -82,57 +76,83 @@ export default function Home() {
 
   return (
     <SiteFrame site={site}>
-      <section className="site-hero split" style={site.hero_photo ? { backgroundImage: `linear-gradient(rgba(${rgb(site.main_color)},.8), rgba(${rgb(site.main_color)},.8)), url(${photoUrl(site.hero_photo)})` } : undefined}>
+      <section className="site-hero split" style={site.hero_photo ? { backgroundImage: `linear-gradient(rgba(${rgb(site.main_color)},.86), rgba(${rgb(site.main_color)},.86)), url(${photoUrl(site.hero_photo)})` } : undefined}>
         <div className="site-wrap site-hero-in">
-          <div>
-            <h1>{siteText(site.headline)}</h1>
-            <p>{siteText(site.subheadline)}</p>
-            <ul className="site-tags">
-              <li>{t('From', 'Desde')} {dollars(HOME_MOVES[0].price)}</li>
-              <li>{t('Truck and gas included', 'Camión y gasolina incluidos')}</li>
-              <li>{t('Price shown right away', 'Precio al instante')}</li>
+          <div className="site-hero-text">
+            <ul className="site-badges">
+              <li><SiteIcon name="tag" size={15} />{t('From', 'Desde')} {dollars(HOME_MOVES[0].price)}</li>
+              <li><SiteIcon name="users" size={15} />{t('2 movers + truck', '2 mudanceros + camión')}</li>
             </ul>
             {ratings > 0 && rating !== null && (
-              <p className="site-rating">{'★'.repeat(Math.round(rating))} {rating} {t('from', 'de')} {ratings} {ratings === 1 ? t('customer', 'cliente') : t('customers', 'clientes')}</p>
+              <p className="site-rating">{'★'.repeat(Math.round(rating))} <span>{rating} {t('from', 'de')} {ratings} {ratings === 1 ? t('customer', 'cliente') : t('customers', 'clientes')}</span></p>
+            )}
+            <h1>{siteText(site.headline)}</h1>
+            <p className="site-hero-sub">{siteText(site.subheadline)}</p>
+            <ul className="site-checks">
+              <li><SiteIcon name="check" size={20} />{t('Truck and gas included', 'Camión y gasolina incluidos')}</li>
+              <li><SiteIcon name="check" size={20} />{t('Price shown right away', 'Precio al instante')}</li>
+              <li><SiteIcon name="check" size={20} />{t('Free cancellation up to 72 hours', 'Cancelación gratis hasta 72 horas antes')}</li>
+            </ul>
+            {site.phone && (
+              <div className="site-help">
+                <span className="site-kicker">{t('Need help booking?', '¿Necesita ayuda para reservar?')}</span>
+                <a href={telLink(site.phone)} className="site-help-phone"><span><SiteIcon name="phone" size={18} /></span>{site.phone}</a>
+              </div>
             )}
           </div>
           <QuickQuote phone={site.phone} email={site.email} />
         </div>
       </section>
 
-      <section className="site-trust">
+      <section className="site-sec">
         <div className="site-wrap">
-          <ul>{trust().map((x) => <li key={x}>{x}</li>)}</ul>
+          <SecHead title={t('How it works', 'Cómo funciona')} sub={t('From your first click to the last box, here is what happens.', 'Desde su primer clic hasta la última caja, así funciona.')} />
+          <ol className="site-steps">
+            {steps().map((s, i) => (
+              <li key={s.title}>
+                <div className="site-step-icon"><SiteIcon name={s.icon} size={26} /><b>{i + 1}</b></div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="site-pill-quote">{t('The price you book is the price you pay.', 'El precio que reserva es el precio que paga.')}</p>
         </div>
       </section>
 
-      <section className="site-sec" id="why">
+      <section className="site-sec alt" id="why">
         <div className="site-wrap">
-          <h2>{t('Why people choose us', 'Por qué nos escogen')}</h2>
+          <SecHead title={t('Why people choose us', 'Por qué nos escogen')} sub={t('Local movers for homes and offices in DC, Maryland and Northern Virginia.', 'Mudanzas locales de casas y oficinas en DC, Maryland y el norte de Virginia.')} />
           <div className="site-grid four">
             {why().map((w) => (
-              <div className="site-card" key={w.title}><h3>{w.title}</h3><p>{w.text}</p></div>
+              <div className="site-card lift" key={w.title}>
+                <span className="site-card-icon"><SiteIcon name={w.icon} size={22} /></span>
+                <h3>{w.title}</h3><p>{w.text}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="site-sec alt" id="prices">
+      <section className="site-sec" id="prices">
         <div className="site-wrap">
-          <h2>{t('Pick your move', 'Escoja su mudanza')}</h2>
-          <p className="site-lead">{t('Every move comes with 2 movers, the truck and gas. Each extra hour is', 'Cada mudanza incluye 2 mudanceros, el camión y la gasolina. Cada hora extra cuesta')} {dollars(MOVE_RATE)}.</p>
+          <SecHead title={t('Pick your move', 'Escoja su mudanza')} sub={`${t('Every move comes with 2 movers, the truck and gas. Each extra hour is', 'Cada mudanza incluye 2 mudanceros, el camión y la gasolina. Cada hora extra cuesta')} ${dollars(MOVE_RATE)}.`} />
           <div className="site-sizes">
             {SIZES.map((s) => (
               <div className="site-size" key={s.size}>
-                <span className="site-size-tag">{s.type === 'office_move' ? t('Office', 'Oficina') : t('Home', 'Casa')}</span>
+                <div className="site-size-top">
+                  <span className="site-size-icon"><SiteIcon name={s.type === 'office_move' ? 'office' : 'home'} size={30} /></span>
+                  <span className="site-size-tag">{s.type === 'office_move' ? t('Office', 'Oficina') : t('Home', 'Casa')}</span>
+                </div>
+                <span className="site-kicker">{t('Flat price', 'Precio fijo')}</span>
                 <h3>{sizeName(s.name)}</h3>
                 <strong>{dollars(s.price)}</strong>
                 <ul>
-                  <li>{t(`Up to ${s.hours} hours`, `Hasta ${s.hours} horas`)}</li>
-                  <li>{t('2 movers', '2 mudanceros')}</li>
-                  <li>{s.type === 'office_move' ? t('16 ft truck', 'Camión de 16 pies') : truckFor(s.size)}</li>
+                  <li><SiteIcon name="clock" size={16} />{t(`Up to ${s.hours} hours`, `Hasta ${s.hours} horas`)}</li>
+                  <li><SiteIcon name="users" size={16} />{t('2 movers', '2 mudanceros')}</li>
+                  <li><SiteIcon name="truck" size={16} />{s.type === 'office_move' ? t('16 ft truck', 'Camión de 16 pies') : truckFor(s.size)}</li>
                 </ul>
-                <Link to={`/book?type=${s.type}&size=${encodeURIComponent(s.size)}`} className="site-btn gold">{t('Book this move', 'Reservar esta mudanza')}</Link>
+                <Link to={`/book?type=${s.type}&size=${encodeURIComponent(s.size)}`} className="site-btn dark">{t('Book this move', 'Reservar esta mudanza')} <SiteIcon name="chevron" size={16} /></Link>
               </div>
             ))}
           </div>
@@ -143,34 +163,31 @@ export default function Home() {
               ))}
             </div>
           )}
-          <Link to="/pricing" className="site-more">{t('See all our prices', 'Ver todos nuestros precios')}</Link>
-        </div>
-      </section>
-
-      <section className="site-sec" id="services">
-        <div className="site-wrap">
-          <h2>{t('What we do', 'Lo que hacemos')}</h2>
-          <div className="site-grid">
-            {site.services.map((s, i) => (
-              <div className="site-card" key={i}><h3>{siteText(s.title)}</h3><p>{siteText(s.text)}</p></div>
-            ))}
+          <div className="site-center">
+            <p className="muted">{t('Your exact price shows before you book. No hidden fees.', 'Su precio exacto aparece antes de reservar. Sin cargos ocultos.')}</p>
+            <Link to="/pricing" className="site-btn gold">{t('See all our prices', 'Ver todos nuestros precios')}</Link>
           </div>
         </div>
       </section>
 
-      <section className="site-sec alt">
+      <section className="site-sec alt" id="services">
         <div className="site-wrap">
-          <h2>{t('How it works', 'Cómo funciona')}</h2>
-          <ol className="site-steps">
-            {steps().map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}
-          </ol>
+          <SecHead title={t('What we do', 'Lo que hacemos')} />
+          <div className="site-grid">
+            {site.services.map((s, i) => (
+              <div className="site-card" key={i}>
+                <span className="site-card-mark"><SiteIcon name="pin" size={20} /></span>
+                <h3>{siteText(s.title)}</h3><p>{siteText(s.text)}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {site.gallery.length > 0 && (
         <section className="site-sec">
           <div className="site-wrap">
-            <h2>{t('Our work', 'Nuestro trabajo')}</h2>
+            <SecHead title={t('Our work', 'Nuestro trabajo')} />
             <div className="site-gallery">
               {site.gallery.map((p) => <img key={p} src={photoUrl(p)} alt="" loading="lazy" />)}
             </div>
@@ -181,16 +198,17 @@ export default function Home() {
       {site.testimonials.length > 0 && (
         <section className="site-sec">
           <div className="site-wrap">
-            <h2>{t('What customers say', 'Lo que dicen los clientes')}</h2>
+            <SecHead title={t('What customers say', 'Lo que dicen los clientes')} />
             <div className="site-grid">
               {site.testimonials.map((t, i) => (
-                <blockquote className="site-card" key={i}>
+                <blockquote className="site-card lift" key={i}>
+                  <p className="site-stars">★★★★★</p>
                   <p>"{t.text}"</p>
                   <cite>{t.name}</cite>
                 </blockquote>
               ))}
             </div>
-            {review_url && <a href={review_url} target="_blank" rel="noreferrer" className="site-more">{t('Read our Google reviews', 'Lea nuestras reseñas en Google')}</a>}
+            {review_url && <div className="site-center"><a href={review_url} target="_blank" rel="noreferrer" className="site-more">{t('Read our Google reviews', 'Lea nuestras reseñas en Google')}</a></div>}
           </div>
         </section>
       )}
@@ -206,7 +224,7 @@ export default function Home() {
 
       <section className="site-sec" id="faq">
         <div className="site-wrap site-faq">
-          <h2>{t('Questions people ask', 'Preguntas frecuentes')}</h2>
+          <SecHead title={t('Questions people ask', 'Preguntas frecuentes')} />
           {faq().map((f) => (
             <details key={f.q} onToggle={(e) => { if ((e.currentTarget as HTMLDetailsElement).open) track('faq_open', { q: f.q }) }}>
               <summary>{f.q}</summary>
@@ -223,14 +241,14 @@ export default function Home() {
             <p>{siteText(site.about)}</p>
             <div className="site-areas">
               {areas().map((a) => (
-                <div key={a.name}><h3>{a.name}</h3><p>{a.places.join(' · ')}</p></div>
+                <div key={a.name}><h3><SiteIcon name="pin" size={16} />{a.name}</h3><p>{a.places.join(' · ')}</p></div>
               ))}
             </div>
           </div>
-          <div className="site-card">
-            <h3>{t('Hours', 'Horario')}</h3>
+          <div className="site-card lift">
+            <h3><SiteIcon name="clock" size={18} />{t('Hours', 'Horario')}</h3>
             <p>{siteText(site.hours)}</p>
-            <h3>{t('Contact', 'Contacto')}</h3>
+            <h3><SiteIcon name="chat" size={18} />{t('Contact', 'Contacto')}</h3>
             {site.phone && <p><a href={telLink(site.phone)}>{site.phone}</a> · <a href={smsLink(site.phone, t('Hi, I have a question about a move.', 'Hola, tengo una pregunta sobre una mudanza.'))}>{t('Text us', 'Escríbanos')}</a></p>}
             {site.email && <p><a href={mailLink(site.email, t('Question about a move', 'Pregunta sobre una mudanza'))}>{site.email}</a></p>}
           </div>
@@ -242,13 +260,13 @@ export default function Home() {
           <div>
             <h2>{t('Work with us', 'Trabaje con nosotros')}</h2>
             <p>{t('We\'re hiring movers in DC, Maryland and Northern Virginia. No experience needed: you work next to a lead mover.', 'Buscamos mudanceros en DC, Maryland y el norte de Virginia. No necesita experiencia: trabaja junto a un líder.')}</p>
-            <ul>
-              <li>{t('Pick the days you want to work', 'Escoja los días que quiere trabajar')}</li>
-              <li>{t('Paid after every job, plus customer tips', 'Pago después de cada trabajo, más propinas')}</li>
-              <li>{t('Everything runs in our app, in English or Spanish', 'Todo se maneja en nuestra app, en inglés o español')}</li>
+            <ul className="site-ticks">
+              <li><SiteIcon name="tick" size={16} />{t('Pick the days you want to work', 'Escoja los días que quiere trabajar')}</li>
+              <li><SiteIcon name="tick" size={16} />{t('Paid after every job, plus customer tips', 'Pago después de cada trabajo, más propinas')}</li>
+              <li><SiteIcon name="tick" size={16} />{t('Everything runs in our app, in English or Spanish', 'Todo se maneja en nuestra app, en inglés o español')}</li>
             </ul>
           </div>
-          <Link to="/join" className="site-btn gold">{t('Join our crew', 'Únase al equipo')}</Link>
+          <Link to="/join" className="site-btn dark">{t('Join our crew', 'Únase al equipo')} <SiteIcon name="chevron" size={16} /></Link>
         </div>
       </section>
 
@@ -258,7 +276,7 @@ export default function Home() {
           <p>{t('See your price in about 2 minutes. No account needed.', 'Vea su precio en unos 2 minutos. No necesita cuenta.')}</p>
           {(site.phone || site.email) && <p>{t('Questions? Text, call or email us and a real person on our team answers.', '¿Preguntas? Escríbanos, llámenos o mándenos un correo y le contesta una persona real de nuestro equipo.')}</p>}
           <div className="site-cta">
-            <Link to="/book" className="site-btn gold">{t('Book now', 'Reservar ahora')}</Link>
+            <Link to="/book" className="site-btn gold">{t('Book now', 'Reservar ahora')} <SiteIcon name="arrow" size={18} /></Link>
             {site.phone && <a href={smsLink(site.phone, t('Hi, I have a question about a move.', 'Hola, tengo una pregunta sobre una mudanza.'))} className="site-btn ghost">{t('Text us', 'Escríbanos')}</a>}
             {site.phone && <a href={telLink(site.phone)} className="site-btn ghost">{t('Call', 'Llamar al')} {site.phone}</a>}
             {site.email && <a href={mailLink(site.email, t('Question about a move', 'Pregunta sobre una mudanza'))} className="site-btn ghost">{t('Email us', 'Correo')}</a>}
@@ -288,26 +306,49 @@ function QuickQuote({ phone, email }: { phone: string; email: string }) {
 
   return (
     <form className="site-quote" onSubmit={go}>
-      <h2>{t('Get your price', 'Vea su precio')}</h2>
-      <div className="segmented wide">
-        <button type="button" className={type === 'full_move' ? 'on' : ''} onClick={() => { setType('full_move'); setSize('') }}>{t('Home', 'Casa')}</button>
-        <button type="button" className={type === 'office_move' ? 'on' : ''} onClick={() => { setType('office_move'); setSize('') }}>{t('Office', 'Oficina')}</button>
+      <h2>{t('Get your instant price', 'Vea su precio al instante')}</h2>
+      <p className="site-quote-sub">{t('Free quote, no commitment', 'Cotización gratis, sin compromiso')}</p>
+      <div className="site-tabs">
+        <button type="button" className={type === 'full_move' ? 'on' : ''} onClick={() => { setType('full_move'); setSize('') }}><SiteIcon name="home" size={16} />{t('Home', 'Casa')}</button>
+        <button type="button" className={type === 'office_move' ? 'on' : ''} onClick={() => { setType('office_move'); setSize('') }}><SiteIcon name="office" size={16} />{t('Office', 'Oficina')}</button>
       </div>
-      <label>{t('Size', 'Tamaño')}
-        <select value={size} onChange={(e) => setSize(e.target.value)}>
-          <option value="">{t('Choose', 'Escoja')}</option>
-          {sizes.map((s) => <option key={s.size} value={s.size}>{sizeName(s.name)} · {dollars(s.price)}</option>)}
-        </select>
+      <label className="site-field">{t('Size', 'Tamaño')}
+        <span className="site-input"><SiteIcon name="box" size={18} />
+          <select value={size} onChange={(e) => setSize(e.target.value)}>
+            <option value="">{t('Choose', 'Escoja')}</option>
+            {sizes.map((s) => <option key={s.size} value={s.size}>{sizeName(s.name)} · {dollars(s.price)}</option>)}
+          </select>
+        </span>
       </label>
-      <label>{t('Moving date', 'Fecha de mudanza')}<input type="date" value={date} min={addDays(2)} onChange={(e) => setDate(e.target.value)} /></label>
-      <button className="primary block">{t('Book now', 'Reservar ahora')}</button>
-      <p className="note">{t('Your price shows on the next screen. No account needed.', 'Su precio aparece en la siguiente pantalla. No necesita cuenta.')}</p>
+      <label className="site-field">{t('Moving date', 'Fecha de mudanza')}
+        <span className="site-input"><SiteIcon name="calendar" size={18} /><input type="date" value={date} min={addDays(2)} onChange={(e) => setDate(e.target.value)} /></span>
+      </label>
+      <button className="site-quote-go">
+        <span>{t('Book now', 'Reservar ahora')} <SiteIcon name="arrow" size={18} /></span>
+        <small>{t('Your price shows on the next screen', 'Su precio aparece en la siguiente pantalla')}</small>
+      </button>
       <ul className="site-quote-trust">
-        <li>{t('Flat price', 'Precio fijo')}</li>
-        <li>{t('Free cancellation', 'Cancelación gratis')}</li>
-        {phone && <li><a href={telLink(phone)}>{phone}</a></li>}
-        {email && <li><a href={mailLink(email, t('Question about a move', 'Pregunta sobre una mudanza'))}>{t('Email us', 'Correo')}</a></li>}
+        <li><SiteIcon name="check" size={14} />{t('Flat price', 'Precio fijo')}</li>
+        <li><SiteIcon name="check" size={14} />{t('Free cancellation', 'Cancelación gratis')}</li>
+        <li><SiteIcon name="check" size={14} />{t('No account needed', 'Sin cuenta')}</li>
       </ul>
+      {(phone || email) && (
+        <p className="site-quote-contact">
+          {phone && <a href={telLink(phone)}>{phone}</a>}
+          {phone && email && ' · '}
+          {email && <a href={mailLink(email, t('Question about a move', 'Pregunta sobre una mudanza'))}>{t('Email us', 'Correo')}</a>}
+        </p>
+      )}
     </form>
+  )
+}
+
+// Centered section title with a short line under it
+function SecHead({ title, sub }: { title: string; sub?: string }) {
+  return (
+    <div className="site-sec-head">
+      <h2>{title}</h2>
+      {sub && <p>{sub}</p>}
+    </div>
   )
 }
