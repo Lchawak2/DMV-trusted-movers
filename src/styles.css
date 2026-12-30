@@ -625,7 +625,7 @@ details.more > label, details.more > .row { margin-top: 10px; }
 
 /* Website look (2026-12-30): dark navy hero with a white quote card, tan buttons, big heavy headings,
    centered section titles, soft cards with icons, dark closing band. Applies to the home and prices pages. */
-.site { --tan: #bb9c78; --tan-dark: #a2835f; --tan-soft: #f6f1ea; --ink: #121a2d; --soft: #f9fafb; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.site { --tan: var(--site-main); --tan-dark: var(--site-main); --tan-soft: #eef2f7; --ink: var(--site-main); --soft: #f9fafb; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
 .site-wrap { max-width: 1160px; padding: 0 20px; }
 .site-bar { background: var(--ink); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
 .site-bar-in { padding-top: 14px; padding-bottom: 14px; }
@@ -635,7 +635,6 @@ details.more > label, details.more > .row { margin-top: 10px; }
 .site-nav a { text-decoration: none; opacity: 0.9; }
 .site-nav a:hover { opacity: 1; }
 .site-nav-book { background: var(--tan); color: #fff !important; padding: 11px 20px; border-radius: 10px; font-weight: 600; opacity: 1 !important; }
-.site-nav-book:hover { background: var(--tan-dark); }
 .site-menu-btn { display: none; align-items: center; gap: 6px; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; padding: 9px 12px; font: inherit; font-weight: 600; cursor: pointer; }
 .site-menu { background: var(--ink); border-top: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.3); }
 .site-menu .site-wrap { display: flex; flex-direction: column; padding-top: 12px; padding-bottom: 18px; }
@@ -648,9 +647,8 @@ details.more > label, details.more > .row { margin-top: 10px; }
 /* Buttons */
 .site-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; padding: 14px 24px; font-weight: 700; transition: background 0.15s, transform 0.15s; }
 .site-btn.gold, .site-sec .site-btn.gold, .site-band .site-btn.gold { background: var(--tan); color: #fff; }
-.site-btn.gold:hover { background: var(--tan-dark); }
+.site-btn.gold:hover, .site-btn.dark:hover, .site-nav-book:hover { filter: brightness(1.25); }
 .site-btn.dark { background: var(--ink); color: #fff; border-radius: 999px; }
-.site-btn.dark:hover { background: #222c44; }
 .site-btn.ghost, .site-band .site-btn.ghost { border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; background: rgba(255, 255, 255, 0.04); }
 .site-btn.outline { border: 1px solid var(--line); color: var(--ink); background: #fff; }
 
@@ -680,12 +678,12 @@ details.more > label, details.more > .row { margin-top: 10px; }
 .site-quote-sub { color: var(--tan-dark); font-size: 14px; font-weight: 600; margin: 4px 0 18px !important; }
 .site-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); margin-bottom: 18px; }
 .site-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: 15px; padding: 12px 8px; cursor: pointer; }
-.site-tabs button.on { background: var(--tan); color: #fff; box-shadow: 0 4px 12px rgba(187, 156, 120, 0.4); }
+.site-tabs button.on { background: var(--tan); color: #fff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25); }
 .site-field { display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
 .site-input { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; padding: 0 14px; color: var(--muted); }
-.site-input:focus-within { border-color: var(--tan); box-shadow: 0 0 0 3px rgba(187, 156, 120, 0.2); }
+.site-input:focus-within { border-color: var(--tan); box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.12); }
 .site-input select, .site-input input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 14px 0 !important; margin: 0 !important; font: inherit; font-size: 16px; letter-spacing: normal; text-transform: none; color: var(--text); outline: none; }
-.site-quote-go { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; margin-top: 4px; border: 0; border-radius: 12px; padding: 14px; cursor: pointer; color: #fff; background: linear-gradient(135deg, #c8ab88, var(--tan-dark)); box-shadow: 0 10px 24px rgba(162, 131, 95, 0.35); }
+.site-quote-go { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; margin-top: 4px; border: 0; border-radius: 12px; padding: 14px; cursor: pointer; color: #fff; background: var(--site-main); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25); }
 .site-quote-go span { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
 .site-quote-go small { font-size: 12px; opacity: 0.9; }
 .site-quote-go:hover { filter: brightness(0.96); }
@@ -738,9 +736,9 @@ details.more > label, details.more > .row { margin-top: 10px; }
 .site-size .site-btn { width: 100%; }
 
 /* Promise and closing band: dark */
-.site-promise { background: linear-gradient(135deg, #0f172a, #1a2332 50%, #0f172a); padding: 80px 0; }
+.site-promise { background: var(--site-main); padding: 80px 0; }
 .site-promise h2 { color: var(--tan); opacity: 1; }
-.site-band { background: linear-gradient(135deg, #0f172a, #1a2332 50%, #0f172a); color: #fff; border-top: 0; padding: 80px 0; }
+.site-band { background: var(--site-main); color: #fff; border-top: 0; padding: 80px 0; }
 .site-band h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.02em; }
 .site-band p { color: rgba(255, 255, 255, 0.75); }
 
@@ -785,3 +783,11 @@ details.more > label, details.more > .row { margin-top: 10px; }
   .site-steps h3 { font-size: 16px; }
   .site-step-icon { width: 64px; height: 64px; border-radius: 18px; }
 }
+
+/* len 2026-12-30: keep the site's own colors (navy and white, amber stars), not the tan from the sample page.
+   On the dark parts, buttons and accents are white like before. */
+.site-nav-book, .site-hero .site-btn.gold, .site-band .site-btn.gold, .site-menu .site-btn.gold, .site-sticky .site-btn.gold { background: #fff !important; color: var(--site-main) !important; }
+.site-name svg, .site-foot-name svg, .site-badges svg, .site-checks svg, .site-help-phone, .site-promise h2, .site-foot h3 { color: #fff !important; }
+.site-foot a:not(.site-btn):hover { color: #fff; text-decoration: underline; }
+.site-rating, .site-stars { color: var(--star); }
+.site-promise h2 { opacity: 0.75; }
