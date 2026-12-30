@@ -1,10 +1,11 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import TruckLogo from './TruckLogo'
 import { smsLink } from '../lib/format'
 import LangSwitch from './LangSwitch'
 import { mailLink, siteText, telLink, type SiteContent } from '../lib/site'
 import { t } from '../lib/lang'
+import SiteIcon from './SiteIcon'
 
 // Header and footer shared by the public website pages (home and prices)
 export default function SiteFrame({ site, children }: { site: SiteContent; children: ReactNode }) {
@@ -13,6 +14,7 @@ export default function SiteFrame({ site, children }: { site: SiteContent; child
     site.md_license && `${t('MD license', 'Licencia de MD')} ${site.md_license}`,
     site.insurance && site.insurance,
   ].filter(Boolean)
+  const [menu, setMenu] = useState(false)
 
   return (
     <div className="site" style={{ '--site-main': site.main_color, '--site-accent': site.accent_color } as CSSProperties}>
@@ -21,15 +23,32 @@ export default function SiteFrame({ site, children }: { site: SiteContent; child
           <Link to="/" className="site-name brand plain"><TruckLogo size={24} />DMV Trusted Movers</Link>
           <nav className="site-nav">
             <Link to="/#services" className="site-nav-wide">{t('Services', 'Servicios')}</Link>
-            <Link to="/pricing">{t('Prices', 'Precios')}</Link>
+            <Link to="/pricing" className="site-nav-mid">{t('Prices', 'Precios')}</Link>
             <Link to="/#faq" className="site-nav-wide">{t('FAQ', 'Preguntas')}</Link>
             <Link to="/#contact" className="site-nav-wide">{t('Contact', 'Contacto')}</Link>
-            <Link to="/join">{t('Jobs', 'Empleo')}</Link>
+            <Link to="/join" className="site-nav-wide">{t('Jobs', 'Empleo')}</Link>
             <Link to="/login" className="site-nav-wide">{t('Sign in', 'Entrar')}</Link>
-            <Link to="/book" className="site-nav-book">{t('Book now', 'Reservar ahora')}</Link>
             <LangSwitch />
+            <Link to="/book" className="site-nav-book">{t('Book now', 'Reservar ahora')}</Link>
+            <button type="button" className="site-menu-btn" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+              <SiteIcon name={menu ? 'close' : 'menu'} size={18} /><span>{t('Menu', 'Menú')}</span>
+            </button>
           </nav>
         </div>
+        {menu && (
+          <div className="site-menu" onClick={() => setMenu(false)}>
+            <div className="site-wrap">
+              <Link to="/book" className="site-btn gold">{t('Book now', 'Reservar ahora')}</Link>
+              <Link to="/pricing">{t('Prices', 'Precios')}</Link>
+              <Link to="/#services">{t('Services', 'Servicios')}</Link>
+              <Link to="/#faq">{t('Questions', 'Preguntas')}</Link>
+              <Link to="/#contact">{t('Contact', 'Contacto')}</Link>
+              <Link to="/join">{t('Work with us', 'Trabaje con nosotros')}</Link>
+              <Link to="/login">{t('Sign in', 'Entrar')}</Link>
+              {site.phone && <a href={telLink(site.phone)}><SiteIcon name="phone" size={16} /> {site.phone}</a>}
+            </div>
+          </div>
+        )}
       </header>
 
       {children}
@@ -38,7 +57,7 @@ export default function SiteFrame({ site, children }: { site: SiteContent; child
         <div className="site-wrap">
           <div className="site-foot-cols">
             <div>
-              <p className="site-foot-name"><TruckLogo size={20} />DMV Trusted Movers</p>
+              <p className="site-foot-name"><TruckLogo size={22} />DMV Trusted Movers</p>
               <p>{t('Local movers for homes and offices in', 'Mudanzas locales de casas y oficinas en')} {siteText(site.area)}.</p>
               {site.phone && <p><a href={telLink(site.phone)}>{site.phone}</a> · <a href={smsLink(site.phone, t('Hi, I have a question about a move.', 'Hola, tengo una pregunta sobre una mudanza.'))}>{t('Text', 'Mensaje')}</a></p>}
               {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
