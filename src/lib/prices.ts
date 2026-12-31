@@ -23,6 +23,10 @@ export const DEPOSIT_SHARE = 0.25
 export const depositFor = (price: number) => Math.round(price * DEPOSIT_SHARE * 100) / 100
 
 
+// Junk removal is hidden from customers for now (len, 2026-12-31: "do not add it"). Set to true to
+// bring back the /junk-removal page, menu and footer links, home section, Junk tab and booking choice.
+export const JUNK_ON = false
+
 // Junk removal (len chose these 2026-12-31). Priced by how much of the trailer the junk fills;
 // 2 people, loading, hauling and dump fees included. The instant price (private.instant_price) uses
 // the same numbers and the same names (saved as the request's home_size); change both together.

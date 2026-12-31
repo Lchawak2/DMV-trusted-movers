@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import SiteFrame from '../components/SiteFrame'
 import { smsLink } from '../lib/format'
-import { FREE_MINUTES, HOME_MOVES, JUNK_FROM, JUNK_LOADS, MOVE_RATE, SMALL_OFFICE, WEEKEND_FEE } from '../lib/prices'
+import { FREE_MINUTES, HOME_MOVES, JUNK_FROM, JUNK_ON, JUNK_LOADS, MOVE_RATE, SMALL_OFFICE, WEEKEND_FEE } from '../lib/prices'
 import { mailLink, photoUrl, rgb, siteText, telLink, usePageTitle, useSite } from '../lib/site'
 import { sizeName, t, useLang } from '../lib/lang'
 import { track, usePageView, useScrollDepth } from '../lib/track'
@@ -172,7 +172,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="site-sec junk-strip" id="junk">
+      {JUNK_ON && <section className="site-sec junk-strip" id="junk">
         <div className="site-wrap">
           <SecHead title={t('Junk removal too', 'También retiramos basura')} sub={t(`Old furniture, mattresses, appliances or a full cleanout. We load it, haul it away and pay the dump fees, from ${dollars(JUNK_FROM)}.`, `Muebles viejos, colchones, electrodomésticos o una limpieza completa. Lo cargamos, lo llevamos y pagamos el basurero, desde ${dollars(JUNK_FROM)}.`)} />
           <div className="site-center site-cta">
@@ -180,13 +180,13 @@ export default function Home() {
             <Link to="/book?type=junk_haul" className="site-btn outline">{t('Book a pickup', 'Reservar una recogida')}</Link>
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="site-sec alt" id="services">
         <div className="site-wrap">
           <SecHead title={t('What we do', 'Lo que hacemos')} />
           <div className="site-grid">
-            {site.services.map((s, i) => (
+            {site.services.filter((s) => JUNK_ON || !/junk/i.test(s.title)).map((s, i) => (
               <div className="site-card" key={i}>
                 <span className="site-card-mark"><SiteIcon name="pin" size={20} /></span>
                 <h3>{siteText(s.title)}</h3><p>{siteText(s.text)}</p>
@@ -325,7 +325,7 @@ function QuickQuote({ phone, email }: { phone: string; email: string }) {
       <div className="site-tabs">
         <button type="button" className={type === 'full_move' ? 'on' : ''} onClick={() => { setType('full_move'); setSize('') }}><SiteIcon name="home" size={16} />{t('Home', 'Casa')}</button>
         <button type="button" className={type === 'office_move' ? 'on' : ''} onClick={() => { setType('office_move'); setSize('') }}><SiteIcon name="office" size={16} />{t('Office', 'Oficina')}</button>
-        <button type="button" className={junk ? 'on' : ''} onClick={() => { setType('junk_haul'); setSize('') }}><SiteIcon name="trash" size={16} />{t('Junk', 'Basura')}</button>
+        {JUNK_ON && <button type="button" className={junk ? 'on' : ''} onClick={() => { setType('junk_haul'); setSize('') }}><SiteIcon name="trash" size={16} />{t('Junk', 'Basura')}</button>}
       </div>
       <label className="site-field">{t('Size', 'Tamaño')}
         <span className="site-input"><SiteIcon name="box" size={18} />

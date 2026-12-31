@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { shrink } from '../lib/photos'
 import { HOME_SIZES, LEAD_SOURCES } from '../lib/types'
-import { FREE_MINUTES, HOME_MOVES, JUNK_ADDONS, JUNK_LOADS, JUNK_WEEKEND_FEE, MOVE_RATE, WEEKEND_FEE } from '../lib/prices'
+import { FREE_MINUTES, HOME_MOVES, JUNK_ADDONS, JUNK_ON, JUNK_LOADS, JUNK_WEEKEND_FEE, MOVE_RATE, WEEKEND_FEE } from '../lib/prices'
 import { usePageTitle } from '../lib/site'
 import { track, trackOnce, usePageView } from '../lib/track'
 import { adsQuoteRequest } from '../lib/ads'
@@ -132,14 +132,14 @@ export default function Book() {
   const [params] = useSearchParams()
 
   function restore(a: Answers) {
-    setType(a.type in BOOK_TYPES ? a.type : 'full_move'); setFrom(a.from); setTo(a.to); setSize(a.size); setItems(a.items)
+    setType(a.type in BOOK_TYPES && (JUNK_ON || a.type !== 'junk_haul') ? a.type : 'full_move'); setFrom(a.from); setTo(a.to); setSize(a.size); setItems(a.items)
     setDate(a.date); setArrival(a.arrival); setNotes(a.notes); setName(a.name); setPhone(a.phone); setEmail(a.email); setSource(a.source)
   }
 
   // Started from the quick quote box on the home page: /book?type=full_move&size=1+bedroom&date=2026-11-02
   useEffect(() => {
     const t = params.get('type'), sz = params.get('size'), d = params.get('date')
-    if (t && t in BOOK_TYPES) setType(t)
+    if (t && t in BOOK_TYPES && (JUNK_ON || t !== 'junk_haul')) setType(t)
     if (sz && (HOME_SIZES.includes(sz) || JUNK_LOADS.some((l) => l.size === sz))) setSize(sz)
     if (d && /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= addDays(t === 'junk_haul' ? 1 : 2)) setDate(d)
   }, [params])
@@ -290,7 +290,7 @@ export default function Book() {
         <section className="card" data-step="type">
           <h3>{t('What do you need?', '¿Qué necesita?')}</h3>
           <div className="chips">
-            {Object.entries(BOOK_TYPES).filter(([k]) => k !== 'small_move').map(([k, label]) => (
+            {Object.entries(BOOK_TYPES).filter(([k]) => k !== 'small_move' && (JUNK_ON || k !== 'junk_haul')).map(([k, label]) => (
               <button type="button" key={k} className={`chip big${type === k ? ' on' : ''}`} onClick={() => { setType(k); setSize(''); setItems([]); if (date && date < addDays(k === 'junk_haul' ? 1 : 2)) setDate('') }}>{es(label)}</button>
             ))}
           </div>
