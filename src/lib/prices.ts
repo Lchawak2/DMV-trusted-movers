@@ -22,3 +22,22 @@ export const WEEKEND_FEE = 100
 export const DEPOSIT_SHARE = 0.25
 export const depositFor = (price: number) => Math.round(price * DEPOSIT_SHARE * 100) / 100
 
+
+// Junk removal (len chose these 2026-12-31). Priced by how much of the trailer the junk fills;
+// 2 people, loading, hauling and dump fees included. The instant price (private.instant_price) uses
+// the same numbers and the same names (saved as the request's home_size); change both together.
+export const JUNK_LOADS: { size: string; label: string; price: number; about: string; hours: number }[] = [
+  { size: 'Minimum pickup', label: 'Minimum pickup', price: 169, about: '1 or 2 bulky items, like a couch or a mattress', hours: 1 },
+  { size: '1/4 load', label: 'Quarter load', price: 299, about: 'About 1.5 pickup truck beds', hours: 1.5 },
+  { size: '1/2 load', label: 'Half load', price: 449, about: 'About 3 pickup truck beds', hours: 2 },
+  { size: '3/4 load', label: 'Three-quarter load', price: 599, about: 'About 4.5 pickup truck beds', hours: 2.5 },
+  { size: 'Full load', label: 'Full load', price: 749, about: 'About 6 pickup truck beds (15 cubic yards)', hours: 3 },
+]
+export const JUNK_FROM = JUNK_LOADS[0].price
+// Things that cost more to get rid of; each one picked is saved once in the request's special_items
+export const JUNK_ADDONS: { name: string; price: number }[] = [
+  { name: 'Mattress or box spring', price: 30 },
+  { name: 'Fridge, freezer or AC', price: 50 },
+  { name: 'TV or monitor', price: 25 },
+]
+export const JUNK_WEEKEND_FEE = 50

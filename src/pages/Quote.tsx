@@ -240,7 +240,7 @@ export default function Quote({ token }: { token: string }) {
           {q.arrival_window && <li><span>{t('Crew arrives', 'Llegada del equipo')}</span><span>{es(q.arrival_window)}</span></li>}
           {q.crew_size && <li><span>{t('Movers', 'Mudanceros')}</span><span>{t(`${q.crew_size}, with a lead mover`, `${q.crew_size}, con un líder`)}</span></li>}
           {q.truck_size && <li><span>{t('Truck', 'Camión')}</span><span>{truckName(q.truck_size)}{t(', fuel included', ', gasolina incluida')}</span></li>}
-          {q.est_hours && <li><span>{t('Time included', 'Tiempo incluido')}</span><span>{t(`Up to ${q.est_hours} hours`, `Hasta ${q.est_hours} horas`)}</span></li>}
+          {q.est_hours && q.move_type !== 'junk_haul' && <li><span>{t('Time included', 'Tiempo incluido')}</span><span>{t(`Up to ${q.est_hours} hours`, `Hasta ${q.est_hours} horas`)}</span></li>}
           <li className="stack"><strong>{q.to_address ? t('From', 'Desde') : t('Address', 'Dirección')}</strong><span>{q.from_address}</span></li>
           {q.to_address && <li className="stack"><strong>{t('To', 'Hasta')}</strong><span>{q.to_address}</span></li>}
         </ul>
