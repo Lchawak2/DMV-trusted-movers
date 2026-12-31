@@ -676,7 +676,7 @@ details.more > label, details.more > .row { margin-top: 10px; }
 .site-quote { border-radius: 22px; padding: 28px 24px 22px; gap: 0; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35); }
 .site-quote h2 { font-size: 22px; font-weight: 600; margin: 0; }
 .site-quote-sub { color: var(--tan-dark); font-size: 14px; font-weight: 600; margin: 4px 0 18px !important; }
-.site-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); margin-bottom: 18px; }
+.site-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 5px; border: 1px solid var(--line); border-radius: 12px; background: var(--soft); margin-bottom: 18px; }
 .site-tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: 15px; padding: 12px 8px; cursor: pointer; }
 .site-tabs button.on { background: var(--tan); color: #fff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25); }
 .site-field { display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
@@ -791,3 +791,20 @@ details.more > label, details.more > .row { margin-top: 10px; }
 .site-foot a:not(.site-btn):hover { color: #fff; text-decoration: underline; }
 .site-rating, .site-stars { color: var(--star); }
 .site-promise h2 { opacity: 0.75; }
+
+/* Junk removal (2026-12-31): load sizes on the quote form, add-on counters, the /junk-removal page */
+.chip-sub { display: block; font-size: 12px; font-weight: 400; opacity: 0.8; }
+.chip.big:has(.chip-sub) { border-radius: 14px; text-align: left; }
+.addons { display: grid; gap: 8px; }
+.addon { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.stepper { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.stepper button { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 20px; line-height: 1; cursor: pointer; color: var(--navy); }
+.stepper button:disabled { opacity: 0.35; cursor: default; }
+.stepper b { min-width: 16px; text-align: center; }
+.junk-lists { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.junk-lists ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.junk-addons { list-style: none; padding: 0; margin: 16px auto 0; max-width: 520px; display: grid; gap: 8px; }
+.junk-addons li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.junk-strip .site-cta { justify-content: center; flex-wrap: wrap; }
+@media (min-width: 1100px) { .site-sizes.junk-sizes { grid-template-columns: repeat(5, 1fr); gap: 14px; } }
+.junk-sizes + .site-sec-head { margin-top: 40px; }

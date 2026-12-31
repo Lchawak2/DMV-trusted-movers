@@ -7,7 +7,7 @@ import { mailLink, siteText, telLink, type SiteContent } from '../lib/site'
 import { t } from '../lib/lang'
 import SiteIcon from './SiteIcon'
 
-// Header and footer shared by the public website pages (home and prices)
+// Header and footer shared by the public website pages (home, prices, junk removal)
 export default function SiteFrame({ site, children }: { site: SiteContent; children: ReactNode }) {
   const licenses = [
     site.usdot && `USDOT ${site.usdot}`,
@@ -24,6 +24,7 @@ export default function SiteFrame({ site, children }: { site: SiteContent; child
           <nav className="site-nav">
             <Link to="/#services" className="site-nav-wide">{t('Services', 'Servicios')}</Link>
             <Link to="/pricing" className="site-nav-mid">{t('Prices', 'Precios')}</Link>
+            <Link to="/junk-removal" className="site-nav-wide">{t('Junk removal', 'Retiro de basura')}</Link>
             <Link to="/#faq" className="site-nav-wide">{t('FAQ', 'Preguntas')}</Link>
             <Link to="/#contact" className="site-nav-wide">{t('Contact', 'Contacto')}</Link>
             <Link to="/join" className="site-nav-wide">{t('Jobs', 'Empleo')}</Link>
@@ -40,6 +41,7 @@ export default function SiteFrame({ site, children }: { site: SiteContent; child
             <div className="site-wrap">
               <Link to="/book" className="site-btn gold">{t('Book now', 'Reservar ahora')}</Link>
               <Link to="/pricing">{t('Prices', 'Precios')}</Link>
+              <Link to="/junk-removal">{t('Junk removal', 'Retiro de basura')}</Link>
               <Link to="/#services">{t('Services', 'Servicios')}</Link>
               <Link to="/#faq">{t('Questions', 'Preguntas')}</Link>
               <Link to="/#contact">{t('Contact', 'Contacto')}</Link>
@@ -64,7 +66,7 @@ export default function SiteFrame({ site, children }: { site: SiteContent; child
             </div>
             <div>
               <h3>{t('Services', 'Servicios')}</h3>
-              {site.services.map((s) => <p key={s.title}><Link to="/#services">{siteText(s.title)}</Link></p>)}
+              {site.services.map((s) => <p key={s.title}><Link to={/junk/i.test(s.title) ? '/junk-removal' : '/#services'}>{siteText(s.title)}</Link></p>)}
             </div>
             <div>
               <h3>{t('Where we work', 'Dónde trabajamos')}</h3>

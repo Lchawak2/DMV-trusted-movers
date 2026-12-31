@@ -53,8 +53,15 @@ const SIZES_ES: Record<string, string> = {
   'Small office': 'Oficina pequeña', 'Small office (1 to 10 people)': 'Oficina pequeña (1 a 10 personas)',
   'Medium office (11 to 30 people)': 'Oficina mediana (11 a 30 personas)', 'Large office (30+ people)': 'Oficina grande (más de 30 personas)',
   'Few items': 'Pocas cosas',
+  'Minimum pickup': 'Recogida mínima', 'Quarter load': 'Un cuarto de carga', 'Half load': 'Media carga',
+  'Three-quarter load': 'Tres cuartos de carga', 'Full load': 'Carga completa',
+  '1/4 load': '1/4 de carga', '1/2 load': '1/2 carga', '3/4 load': '3/4 de carga',
 }
 export const sizeName = (s: string) => (current === 'es' ? SIZES_ES[s] : undefined) ?? s
+
+const ADDONS_ES: Record<string, string> = {
+  'Mattress or box spring': 'Colchón o base de cama', 'Fridge, freezer or AC': 'Refrigerador, congelador o aire acondicionado', 'TV or monitor': 'TV o monitor',
+}
 
 // Lines of an instant price, which the database writes in English
 export function priceLine(label: string) {
@@ -62,5 +69,10 @@ export function priceLine(label: string) {
   const hours = label.match(/^2 movers, truck and gas, up to ([\d.]+) hours$/)
   if (hours) return `2 mudanceros, camión y gasolina, hasta ${hours[1]} horas`
   if (label === 'Weekend move') return 'Mudanza en fin de semana'
+  if (label === 'Weekend pickup') return 'Recogida en fin de semana'
+  const junk = label.match(/^Junk removal, (.+): 2 people, hauling and dump fees$/)
+  if (junk) return `Retiro de basura, ${sizeName(junk[1] === 'minimum pickup' ? 'Minimum pickup' : junk[1] === 'full load' ? 'Full load' : junk[1])}: 2 personas, transporte y basurero`
+  const addon = label.match(/^(Mattress or box spring|Fridge, freezer or AC|TV or monitor) \((\d+)\)$/)
+  if (addon) return `${ADDONS_ES[addon[1]]} (${addon[2]})`
   return label
 }

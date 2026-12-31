@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import SiteFrame from '../components/SiteFrame'
 import { smsLink } from '../lib/format'
-import { FREE_MINUTES, HOME_MOVES, MOVE_RATE, SMALL_OFFICE, WEEKEND_FEE } from '../lib/prices'
+import { FREE_MINUTES, HOME_MOVES, JUNK_FROM, JUNK_LOADS, MOVE_RATE, SMALL_OFFICE, WEEKEND_FEE } from '../lib/prices'
 import { mailLink, photoUrl, rgb, siteText, telLink, usePageTitle, useSite } from '../lib/site'
 import { sizeName, t, useLang } from '../lib/lang'
 import { track, usePageView, useScrollDepth } from '../lib/track'
@@ -17,6 +17,8 @@ const SIZES = [
   ...HOME_MOVES.map((m) => ({ type: 'full_move', size: m.size, name: m.label ?? m.size, price: m.price, hours: m.hours })),
   { type: 'office_move', size: 'Small office (1 to 10 people)', name: 'Small office', price: SMALL_OFFICE.price, hours: SMALL_OFFICE.hours },
 ]
+// The quick quote box also starts junk pickups; these stay out of the move size cards
+const JUNK_SIZES = JUNK_LOADS.map((l) => ({ type: 'junk_haul', size: l.size, name: l.label, price: l.price, hours: l.hours }))
 
 const why = () => [
   { icon: 'tag' as IconName, title: t('Clear, flat prices', 'Precios claros y fijos'), text: t('One price for your size of move, with the truck and gas included. You see it before you book.', 'Un precio según el tamaño de su mudanza, con camión y gasolina incluidos. Lo ve antes de reservar.') },
@@ -170,6 +172,16 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="site-sec junk-strip" id="junk">
+        <div className="site-wrap">
+          <SecHead title={t('Junk removal too', 'También retiramos basura')} sub={t(`Old furniture, mattresses, appliances or a full cleanout. We load it, haul it away and pay the dump fees, from ${dollars(JUNK_FROM)}.`, `Muebles viejos, colchones, electrodomésticos o una limpieza completa. Lo cargamos, lo llevamos y pagamos el basurero, desde ${dollars(JUNK_FROM)}.`)} />
+          <div className="site-center site-cta">
+            <Link to="/junk-removal" className="site-btn gold">{t('See junk removal prices', 'Ver precios de retiro de basura')} <SiteIcon name="chevron" size={16} /></Link>
+            <Link to="/book?type=junk_haul" className="site-btn outline">{t('Book a pickup', 'Reservar una recogida')}</Link>
+          </div>
+        </div>
+      </section>
+
       <section className="site-sec alt" id="services">
         <div className="site-wrap">
           <SecHead title={t('What we do', 'Lo que hacemos')} />
@@ -178,6 +190,7 @@ export default function Home() {
               <div className="site-card" key={i}>
                 <span className="site-card-mark"><SiteIcon name="pin" size={20} /></span>
                 <h3>{siteText(s.title)}</h3><p>{siteText(s.text)}</p>
+                {/junk/i.test(s.title) && <Link to="/junk-removal" className="site-more">{t('Prices and what we take', 'Precios y lo que llevamos')}</Link>}
               </div>
             ))}
           </div>
@@ -293,7 +306,8 @@ function QuickQuote({ phone, email }: { phone: string; email: string }) {
   const [type, setType] = useState('full_move')
   const [size, setSize] = useState('')
   const [date, setDate] = useState('')
-  const sizes = SIZES.filter((s) => s.type === type)
+  const sizes = [...SIZES, ...JUNK_SIZES].filter((s) => s.type === type)
+  const junk = type === 'junk_haul'
 
   function go(e: FormEvent) {
     e.preventDefault()
@@ -311,6 +325,7 @@ function QuickQuote({ phone, email }: { phone: string; email: string }) {
       <div className="site-tabs">
         <button type="button" className={type === 'full_move' ? 'on' : ''} onClick={() => { setType('full_move'); setSize('') }}><SiteIcon name="home" size={16} />{t('Home', 'Casa')}</button>
         <button type="button" className={type === 'office_move' ? 'on' : ''} onClick={() => { setType('office_move'); setSize('') }}><SiteIcon name="office" size={16} />{t('Office', 'Oficina')}</button>
+        <button type="button" className={junk ? 'on' : ''} onClick={() => { setType('junk_haul'); setSize('') }}><SiteIcon name="trash" size={16} />{t('Junk', 'Basura')}</button>
       </div>
       <label className="site-field">{t('Size', 'Tamaño')}
         <span className="site-input"><SiteIcon name="box" size={18} />
@@ -320,8 +335,8 @@ function QuickQuote({ phone, email }: { phone: string; email: string }) {
           </select>
         </span>
       </label>
-      <label className="site-field">{t('Moving date', 'Fecha de mudanza')}
-        <span className="site-input"><SiteIcon name="calendar" size={18} /><input type="date" value={date} min={addDays(2)} onChange={(e) => setDate(e.target.value)} /></span>
+      <label className="site-field">{junk ? t('Pickup date', 'Fecha de recogida') : t('Moving date', 'Fecha de mudanza')}
+        <span className="site-input"><SiteIcon name="calendar" size={18} /><input type="date" value={date} min={addDays(junk ? 1 : 2)} onChange={(e) => setDate(e.target.value)} /></span>
       </label>
       <button className="site-quote-go">
         <span>{t('Book now', 'Reservar ahora')} <SiteIcon name="arrow" size={18} /></span>
