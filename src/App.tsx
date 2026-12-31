@@ -8,6 +8,7 @@ import Quote from './pages/Quote'
 import Policies from './pages/Policies'
 import Pricing from './pages/Pricing'
 import Junk from './pages/Junk'
+import { JUNK_ON } from './lib/prices'
 import Pending from './pages/Pending'
 import CustomerAccount from './pages/CustomerAccount'
 import MyMoves from './pages/customer/MyMoves'
@@ -44,7 +45,7 @@ export default function App() {
   if (pathname === '/book') return <Book />
   if (pathname === '/policies') return <Policies />
   if (pathname === '/pricing') return <Pricing />
-  if (pathname === '/junk-removal') return <Junk />
+  if (pathname === '/junk-removal') return JUNK_ON ? <Junk /> : <Navigate to="/" replace />
   // Pay my bill was taken off the website (len, 2026-12-30); old links land on the home page
   if (pathname === '/pay') return <Navigate to="/" replace />
   // The public website; /site shows it to signed-in people too
